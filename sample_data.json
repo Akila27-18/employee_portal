@@ -1,0 +1,35 @@
+[
+    {
+        "model": "auth.user",
+        "pk": 1,
+        "fields": {
+            "username": "admin",
+            "password": "pbkdf2_sha256$600000$0N3Adm1nHaSh$J+zC1HtXhLrDNrT0sdZpG3b0pD4tq8Vt1f8mCG3M0oQ=",
+            "is_superuser": true,
+            "is_staff": true,
+            "is_active": true
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 2,
+        "fields": {
+            "username": "hruser",
+            "password": "pbkdf2_sha256$600000$0N3HrHaSh$7FWXyS+dPUbEdZcd6FXzVpzCJ1ydHh6zRtdo1qotM5Q=",
+            "is_superuser": false,
+            "is_staff": true,
+            "is_active": true
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 3,
+        "fields": {
+            "username": "employee",
+            "password": "pbkdf2_sha256$600000$0N3EmpHaSh$R2lpCg4E4sC/2p0u24l0iLrT8hN0YXtR1FZ8RrZ0CUo=",
+            "is_superuser": false,
+            "is_staff": false,
+            "is_active": true
+        }
+    }
+]

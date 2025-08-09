@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}My Notes{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h2>My Notes</h2>
+    <a href="{% url 'note-create' %}" class="btn btn-custom">+ Add Note</a>
+</div>
+<div class="row">
+    {% for note in object_list %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ note.title }}</h5>
+                <p class="card-text">{{ note.content|truncatewords:15 }}</p>
+                <a href="{% url 'note-detail' note.pk %}" class="btn btn-sm btn-primary">View</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No notes found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

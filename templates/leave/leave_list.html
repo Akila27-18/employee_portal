@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Leave Requests{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h2>Leave Requests</h2>
+    <a href="{% url 'leave-create' %}" class="btn btn-custom">+ New Request</a>
+</div>
+<div class="table-responsive">
+    <table class="table table-bordered table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Employee</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for leave in object_list %}
+            <tr>
+                <td>{{ leave.employee.username }}</td>
+                <td>{{ leave.reason|truncatewords:10 }}</td>
+                <td>
+                    {% if leave.status == 'Approved' %}
+                        <span class="badge bg-success">{{ leave.status }}</span>
+                    {% elif leave.status == 'Rejected' %}
+                        <span class="badge bg-danger">{{ leave.status }}</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">{{ leave.status }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'leave-detail' leave.pk %}" class="btn btn-sm btn-primary">View</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No leave requests found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

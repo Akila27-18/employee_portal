@@ -1,0 +1,20 @@
+[
+  {
+    "model": "notes.note",
+    "pk": 1,
+    "fields": {
+      "title": "Meeting Notes",
+      "content": "Discussed project roadmap and assigned tasks.",
+      "owner": 2
+    }
+  },
+  {
+    "model": "notes.note",
+    "pk": 2,
+    "fields": {
+      "title": "Shopping List",
+      "content": "Eggs, milk, bread, butter.",
+      "owner": 3
+    }
+  }
+]

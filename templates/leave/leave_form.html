@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Leave Form{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4">
+    <h3>{{ view.object|default:"New Leave Request" }}</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-custom">Save</button>
+    </form>
+</div>
+{% endblock %}

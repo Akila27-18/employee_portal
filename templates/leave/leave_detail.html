@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Leave Detail{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4>Leave Request</h4>
+        <p><strong>Employee:</strong> {{ object.employee.username }}</p>
+        <p><strong>Reason:</strong> {{ object.reason }}</p>
+        <p><strong>Status:</strong> {{ object.status }}</p>
+        <div class="mt-3">
+            {% if user == object.employee and object.status == 'Pending' %}
+                <a href="{% url 'leave-update' object.pk %}" class="btn btn-warning">Edit</a>
+                <a href="{% url 'leave-delete' object.pk %}" class="btn btn-danger">Delete</a>
+            {% elif user.is_staff %}
+                <a href="{% url 'leave-update' object.pk %}" class="btn btn-success">Update Status</a>
+            {% elif user.is_superuser %}
+                <a href="{% url 'leave-delete' object.pk %}" class="btn btn-danger">Delete</a>
+            {% endif %}
+            <a href="{% url 'leave-list' %}" class="btn btn-secondary">Back</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

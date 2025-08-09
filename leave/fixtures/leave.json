@@ -1,0 +1,20 @@
+[
+  {
+    "model": "leave.leaverequest",
+    "pk": 1,
+    "fields": {
+      "employee": 2,
+      "reason": "Family emergency",
+      "status": "Pending"
+    }
+  },
+  {
+    "model": "leave.leaverequest",
+    "pk": 2,
+    "fields": {
+      "employee": 3,
+      "reason": "Medical checkup",
+      "status": "Approved"
+    }
+  }
+]
